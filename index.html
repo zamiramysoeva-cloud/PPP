@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="description" content="Персональный маршрут общественного транспорта Астаны">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Маршрут">
+  <title>Мой маршрут — Астана</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ── Onboarding ── -->
+  <div id="onboarding" class="onboarding-overlay">
+    <div class="onboarding-icon">🚌</div>
+    <h2>Мой маршрут</h2>
+    <p>Введите адреса дома и работы — приложение запомнит и больше не будет спрашивать.</p>
+    <form id="onboarding-form" class="onboarding-form">
+      <div class="onboarding-field">
+        <label>🏠 Откуда (дом)</label>
+        <input id="ob-from" type="text" placeholder="ул. Кошкарбаева, 34" autocomplete="off">
+      </div>
+      <div class="onboarding-field">
+        <label>🏢 Куда (работа)</label>
+        <input id="ob-to" type="text" placeholder="ул. Туркестан, 8/2" autocomplete="off">
+      </div>
+      <button type="submit" class="btn-primary" style="margin-top:8px">Сохранить маршрут →</button>
+    </form>
+  </div>
+
+  <!-- ── App ── -->
+  <div id="app">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-title">
+        <span style="font-size:22px">🚌</span>
+        <div>
+          <h1>Мой маршрут</h1>
+          <div id="header-sub" class="header-sub"></div>
+        </div>
+      </div>
+      <button id="btn-theme" class="btn-icon" title="Сменить тему">🌙</button>
+    </header>
+
+    <!-- ── Page: Home ── -->
+    <section class="page active" data-page="home">
+
+      <div id="traffic-banner" class="traffic-banner green">
+        <span class="icon">🟢</span>
+        <div class="info"><div>Загрузка...</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Маршрут сегодня</div>
+        <div id="timeline" class="timeline"></div>
+      </div>
+
+      <div class="nav-buttons">
+        <a id="btn-gis" href="#" target="_blank" rel="noopener" class="nav-btn gis">
+          <span class="nav-icon">🗺️</span>
+          2GIS
+        </a>
+        <a id="btn-ya" href="#" target="_blank" rel="noopener" class="nav-btn ya">
+          <span class="nav-icon">🧭</span>
+          Яндекс
+        </a>
+        <a id="btn-goog" href="#" target="_blank" rel="noopener" class="nav-btn goog">
+          <span class="nav-icon">📍</span>
+          Google
+        </a>
+      </div>
+
+    </section>
+
+    <!-- ── Page: Schedule ── -->
+    <section class="page" data-page="schedule">
+      <div style="padding:16px 16px 8px">
+        <div style="font-size:16px;font-weight:700;margin-bottom:4px">Расписание №57</div>
+        <div style="font-size:13px;color:var(--text-muted)">Остановка «Кошкарбаева» — прогноз времени в пути</div>
+      </div>
+      <div style="padding:0 16px">
+        <div id="schedule-list" class="schedule-grid"></div>
+      </div>
+    </section>
+
+    <!-- ── Page: Settings ── -->
+    <section class="page" data-page="settings">
+      <form id="settings-form">
+
+        <div style="padding:16px 16px 8px;font-size:16px;font-weight:700">Настройки</div>
+
+        <div class="settings-section">
+          <div class="section-label">Маршрут</div>
+          <div class="settings-item">
+            <label>🏠 Откуда (дом)</label>
+            <input id="set-from" type="text" placeholder="ул. Кошкарбаева, 34">
+          </div>
+          <div class="settings-item">
+            <label>🏢 Куда (работа)</label>
+            <input id="set-to" type="text" placeholder="ул. Туркестан, 8/2">
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="section-label">Уведомления</div>
+          <div class="settings-item">
+            <div class="toggle-row">
+              <span class="toggle-label">«Пора выходить» за 10 мин</span>
+              <label class="toggle">
+                <input id="set-notif" type="checkbox">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="section-label">Внешний вид</div>
+          <div class="settings-item">
+            <div class="toggle-row">
+              <span class="toggle-label">Тёмная тема</span>
+              <label class="toggle">
+                <input id="set-theme" type="checkbox">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div style="padding:0 16px 16px">
+          <button type="submit" class="btn-primary">Сохранить</button>
+        </div>
+
+      </form>
+    </section>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+      <button class="tab-btn active" data-tab="home">
+        <span class="tab-icon">🏠</span>
+        Главная
+      </button>
+      <button class="tab-btn" data-tab="schedule">
+        <span class="tab-icon">🕐</span>
+        Расписание
+      </button>
+      <button class="tab-btn" data-tab="settings">
+        <span class="tab-icon">⚙️</span>
+        Настройки
+      </button>
+    </nav>
+
+  </div><!-- /app -->
+
+  <script src="app.js"></script>
+</body>
+</html>
